@@ -1,0 +1,326 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Onyebuchi Kingsley Okezie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1419;
+  --surface:#161D24;
+  --surface-2:#1D262F;
+  --border:#2A343E;
+  --text:#E8EAED;
+  --text-dim:#8B98A5;
+  --amber:#E3B341;
+  --teal:#3FB8AF;
+  --mono:'JetBrains Mono', monospace;
+  --sans:'Inter', sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+}
+a{ color:inherit; text-decoration:none; }
+::selection{ background:var(--amber); color:#0F1419; }
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  background:rgba(15,20,25,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav-wrap{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+}
+.logo{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--amber);
+}
+.logo span{ color:var(--text-dim); }
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:32px;
+}
+nav a{
+  font-family:var(--mono);
+  font-size:0.85rem;
+  color:var(--text-dim);
+  transition:color 0.2s ease;
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+}
+nav a:hover{ color:var(--amber); }
+nav a.active{ color:var(--amber); border-bottom-color:var(--amber); }
+.nav-toggle{ display:none; }
+
+/* ---------- PAGE HERO (used on every page for its title) ---------- */
+.page-hero{
+  padding:150px 24px 60px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.eyebrow{
+  font-family:var(--mono);
+  color:var(--amber);
+  font-size:0.85rem;
+  letter-spacing:0.05em;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:'';
+  width:24px;
+  height:1px;
+  background:var(--amber);
+}
+h1.page-title{
+  font-family:var(--mono);
+  font-size:2.6rem;
+  font-weight:800;
+  line-height:1.15;
+}
+h1.page-title .accent{ color:var(--amber); }
+.page-sub{
+  color:var(--text-dim);
+  font-size:1.05rem;
+  max-width:560px;
+  margin-top:16px;
+}
+
+section{
+  padding:20px 24px 100px;
+  max-width:1100px;
+  margin:0 auto;
+}
+h2{
+  font-family:var(--mono);
+  font-size:1.7rem;
+  font-weight:700;
+  margin-bottom:32px;
+  color:var(--text);
+}
+
+/* ---------- HOME HERO GRID ---------- */
+#home-hero{
+  min-height:calc(100vh - 90px);
+  display:flex;
+  align-items:center;
+  padding:130px 24px 60px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:60px;
+  align-items:center;
+  width:100%;
+}
+.hero-text p{
+  color:var(--text-dim);
+  font-size:1.05rem;
+  max-width:480px;
+  margin:20px 0 32px;
+}
+.hero-avatar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:24px;
+}
+.hero-avatar img{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--amber);
+}
+.hero-avatar .status{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  color:var(--text-dim);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hero-avatar .status .dotpulse{
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--teal);
+  display:inline-block;
+}
+.hero-btns{ display:flex; gap:16px; flex-wrap:wrap; }
+.btn{
+  font-family:var(--mono);
+  font-size:0.9rem;
+  padding:13px 26px;
+  border-radius:4px;
+  border:1px solid var(--amber);
+  transition:all 0.2s ease;
+  display:inline-block;
+}
+.btn-primary{ background:var(--amber); color:#0F1419; font-weight:700; }
+.btn-primary:hover{ background:#f0c65c; }
+.btn-ghost{ color:var(--text); border-color:var(--border); }
+.btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+/* terminal window */
+.terminal{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+.terminal-bar{
+  background:var(--surface-2);
+  padding:12px 16px;
+  display:flex;
+  gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.dot{ width:11px; height:11px; border-radius:50%; }
+.dot.red{ background:#E5534B; }
+.dot.yellow{ background:#E3B341; }
+.dot.green{ background:#3FB8AF; }
+.terminal-body{
+  padding:22px;
+  font-family:var(--mono);
+  font-size:0.85rem;
+  color:var(--text-dim);
+}
+.terminal-body .line{ margin-bottom:10px; }
+.terminal-body .prompt{ color:var(--teal); }
+.terminal-body .cmd{ color:var(--text); }
+.terminal-body .out{ color:var(--text-dim); }
+.terminal-body .key{ color:var(--amber); }
+.cursor{
+  display:inline-block;
+  width:8px; height:16px;
+  background:var(--amber);
+  animation:blink 1s step-end infinite;
+  vertical-align:middle;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+/* quick links strip on home */
+.quick-links{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:60px;
+}
+.quick-links a{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:20px;
+  font-family:var(--mono);
+  font-size:0.85rem;
+  transition:all 0.2s ease;
+}
+.quick-links a:hover{ border-color:var(--amber); transform:translateY(-2px); }
+.quick-links a .num{ color:var(--text-dim); display:block; margin-bottom:8px; }
+.quick-links a .label{ color:var(--text); font-weight:700; }
+
+footer{
+  text-align:center;
+  padding:28px 24px;
+  font-family:var(--mono);
+  font-size:0.78rem;
+  color:var(--text-dim);
+  border-top:1px solid var(--border);
+}
+
+@media (max-width:800px){
+  nav ul{ display:none; }
+  .hero-grid{ grid-template-columns:1fr; }
+  h1.page-title{ font-size:2rem; }
+  .quick-links{ grid-template-columns:1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce){
+  .cursor{ animation:none; }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <div class="logo">Onyebuchi kingsley Okezie<span> python developer</span></div>
+    <nav>
+        <ul><li><a href="{% url 'home' %}" class="active">home</a></li>
+            <li><a href="{% url 'about' %}">about</a></li>
+            <li><a href="{% url 'skills' %}">skills</a></li>
+            <li><a href="{% url 'projects' %}">projects</a></li>
+            <li><a href="{% url 'contact' %}">contact</a></li>
+        </ul>
+    </nav>
+  </div>
+</header>
+
+<section id="home-hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-avatar">
+        <img src="{% static 'images/profile.jpg' %}" alt="Portrait of Onyebuchi Kingsley Okezie">
+        <div class="status"><span class="dotpulse"></span>available for work</div>
+      </div>
+      <div class="eyebrow">backend &amp; data engineer</div>
+      <h1 class="page-title">I build systems that move<br> and make sense of <span class="accent">data.</span></h1>
+      <p>Python developer specializing in backend logic and data pipelines. Currently training in Django, REST APIs, and pipeline tooling through TechRise Cohort 3.</p>
+      <div class="hero-btns">
+        <a href="{% url 'projects' %}" class="btn btn-primary">View Projects</a>
+        <a href="{% url 'contact' %}" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">whoami</span></div>
+        <div class="line out">B student</div>
+        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">cat stack.txt</span></div>
+        <div class="line out">Python · Django · Pandas · PostgreSQL</div>
+        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">python manage.py runserver</span></div>
+        <div class="line out">Starting development server...</div>
+        <div class="line"><span class="key">✓</span> <span class="out">Ready in 128ms</span></div>
+        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="quick-links">
+    <a href="{% url 'about' %}"><span class="num">01</span><span class="label">About →</span></a>
+    <a href="{% url 'skills' %}"><span class="num">02</span><span class="label">Skills →</span></a>
+    <a href="{% url 'projects' %}"><span class="num">03</span><span class="label">Projects →</span></a>
+    <a href="{% url 'contact' %}"><span class="num">04</span><span class="label">Contact →</span></a>
+  </div>
+</section>
+
+<footer>© 2026 Kingsley — Built with Python in mind, written in HTML.</footer>
+</body>
+</html>
