@@ -146,15 +146,16 @@ h2{
 .hero-avatar{
   display:flex;
   align-items:center;
-  gap:14px;
-  margin-bottom:24px;
+  gap:25px;
+  margin-bottom:28px;
 }
 .hero-avatar img{
-  width:56px;
-  height:56px;
-  border-radius:50%;
+  width:130px;
+  height:130px;
+  border-radius:52%;
   object-fit:cover;
-  border:2px solid var(--amber);
+  border:3px solid var(--amber);
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);
 }
 .hero-avatar .status{
   font-family:var(--mono);
@@ -268,7 +269,7 @@ footer{
 <body>
 <header>
   <div class="nav-wrap">
-    <div class="logo">Onyebuchi kingsley Okezie<span> python developer</span></div>
+    <div class="logo">Onyebuchi kingsley Okezie<span> Enterprise python developer</span></div>
     <nav>
         <ul><li><a href="{% url 'home' %}" class="active">home</a></li>
             <li><a href="{% url 'about' %}">about</a></li>
@@ -284,11 +285,11 @@ footer{
   <div class="hero-grid">
     <div class="hero-text">
       <div class="hero-avatar">
-        <img src="{% static 'images/profile.jpg' %}" alt="Portrait of Onyebuchi Kingsley Okezie">
+        <img src="{% static 'images/image3.png' %}" alt="Portrait of Onyebuchi Kingsley Okezie">
         <div class="status"><span class="dotpulse"></span>available for work</div>
       </div>
       <div class="eyebrow">backend &amp; data engineer</div>
-      <h1 class="page-title">I build systems that move<br> and make sense of <span class="accent">data.</span></h1>
+      <h1 class="page-title">I build systems that <br> makes sense of <span class="accent">big data.</span></h1>
       <p>Python developer specializing in backend logic and data pipelines. Currently training in Django, REST APIs, and pipeline tooling through TechRise Cohort 3.</p>
       <div class="hero-btns">
         <a href="{% url 'projects' %}" class="btn btn-primary">View Projects</a>
@@ -300,14 +301,13 @@ footer{
         <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
       </div>
       <div class="terminal-body">
-        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">whoami</span></div>
-        <div class="line out">B student</div>
-        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">cat stack.txt</span></div>
+        <div class="line"><span class="prompt">Tech Stack</span>  && <span class="cmd"> Expertise</span></div>
+        <div class="line out">Backend Development · Data Analysis · Python Programming</div>
+        <div class="line"><span class="prompt">Frame works:</span>:~$ <span class="cmd">FastApi, Django, Flask</span></div>
         <div class="line out">Python · Django · Pandas · PostgreSQL</div>
-        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cmd">python manage.py runserver</span></div>
-        <div class="line out">Starting development server...</div>
-        <div class="line"><span class="key">✓</span> <span class="out">Ready in 128ms</span></div>
-        <div class="line"><span class="prompt">kingsley@techrise</span>:~$ <span class="cursor"></span></div>
+        <div class="line"><span class="prompt">Databases & Caching:</span>:~$ <span class="cmd">PostgreSQL, MySQL, Redis,MongoDB</span></div>
+        <div class="line out">DevOps & Cloud: Docker, AWS (S3, EC2, RDS), GitHub Actions (CI/CD)</div>
+        <div class="line"><span class="prompt">Architecture & Tools:</span>:RESTful APIs, Microservices, Celery (Task Queues), PyTest <span class="cursor"></span></div>
       </div>
     </div>
   </div>
